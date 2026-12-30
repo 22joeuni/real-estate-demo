@@ -511,6 +511,7 @@ const I18N = {
   close:{ar:'تم', en:'Done'},
   similar:{ar:'وحدات مشابهة', en:'Similar units'},
   demo_marker:{ar:'نسخة تجريبية — بيانات وأسعار للعرض فقط', en:'Demo version — sample data and prices'},
+  demo_short:{ar:'نسخة تجريبية', en:'Demo version'},
   footer_tag:{ar:'عقارات للبيع والإيجار في مصر', en:'Property for sale and rent in Egypt'},
   login_title:{ar:'أهلاً بيك تاني', en:'Welcome back'},
   login_sub:{ar:'سجّل دخولك لمتابعة المعروضات وإدارة الوحدات.', en:'Sign in to manage listings and units.'},
@@ -1101,7 +1102,10 @@ function renderListings(){
   <section class="hero">
     <div class="hero-art">${heroArt()}</div>
     <div class="hero-in">
-      <span class="hero-kicker">${ic('i-shield','ic-sm')}${t('hero_kicker')}</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="hero-kicker">${ic('i-shield','ic-sm')}${t('hero_kicker')}</span>
+        <span class="demo-badge"><span class="dot"></span><span>${t('demo_short')}</span></span>
+      </div>
       <h1>${t('hero_title')}</h1>
       <p>${t('hero_sub')}</p>
       <div class="hero-stats">
