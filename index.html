@@ -73,7 +73,8 @@ p{margin:0}
 .link-btn{font-size:13px; font-weight:700; color:var(--brand); display:inline-flex; align-items:center; gap:5px}
 
 /* ---------- hero ---------- */
-.hero{position:relative; overflow:hidden; background:linear-gradient(160deg,#eef1e9 0%,#f7f3ea 46%,#f3ece0 100%); border-bottom:1px solid var(--line2)}
+.hero{position:relative; overflow:hidden; background:#f4efe4 url(img/u1-5.jpg) center/cover no-repeat; border-bottom:1px solid var(--line2)}
+.hero:before{content:''; position:absolute; inset:0; background:linear-gradient(100deg,rgba(248,245,236,.97) 34%,rgba(246,242,232,.86) 62%,rgba(243,238,227,.72))}
 .hero-art{position:absolute; inset-block:0; inset-inline-end:0; width:62%; opacity:.75; pointer-events:none}
 .hero-in{position:relative; max-width:var(--max); margin:0 auto; padding:34px 22px 52px}
 .hero-kicker{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--brand2); background:#fff; border:1px solid #dfe8e2; padding:5px 11px; border-radius:999px; box-shadow:var(--sh-1)}
@@ -117,7 +118,9 @@ html[dir=rtl] select.ctrl{background-position:left 12px center; padding-inline-e
 .card{background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--sh-1); transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease; display:flex; flex-direction:column}
 .card:hover{transform:translateY(-3px); box-shadow:var(--sh-3); border-color:#dcd6ca}
 .card-media{position:relative; aspect-ratio:4/3; background:#eae6dd; overflow:hidden}
-.card-media svg{width:100%; height:100%; display:block}
+.card-media svg,.card-media img{width:100%; height:100%; display:block; object-fit:cover}
+.card:hover .card-media img{transform:scale(1.03)}
+.card-media img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .tag{position:absolute; inset-inline-start:12px; top:12px; z-index:2; font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:999px; color:#fff; letter-spacing:.2px; box-shadow:0 6px 14px -10px rgba(0,0,0,.8)}
 .tag.sale{background:var(--sale)} .tag.rent{background:var(--rent)}
 .tag.new{inset-inline-start:auto; inset-inline-end:12px; background:rgba(255,255,255,.94); color:var(--ink); font-weight:700}
@@ -141,7 +144,7 @@ html[dir=rtl] select.ctrl{background-position:left 12px center; padding-inline-e
 .pd{display:grid; grid-template-columns:1.6fr .9fr; gap:26px; align-items:start; padding-bottom:40px}
 .gal{background:#fff; border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--sh-1)}
 .gal-main{position:relative; aspect-ratio:16/10; background:#eae6dd; overflow:hidden}
-.gal-main svg{width:100%;height:100%}
+.gal-main svg,.gal-main img{width:100%;height:100%;object-fit:cover}
 .gal-main .tag{top:14px}
 .gal-nav{position:absolute; bottom:14px; inset-inline-end:14px; display:flex; gap:6px}
 .gal-nav button{width:34px;height:34px;border-radius:50%; background:rgba(255,255,255,.92); display:grid; place-items:center; box-shadow:var(--sh-1)}
@@ -149,7 +152,7 @@ html[dir=rtl] select.ctrl{background-position:left 12px center; padding-inline-e
 .thumbs{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; padding:10px}
 .thumbs button{aspect-ratio:4/3; border-radius:9px; overflow:hidden; border:2px solid transparent; padding:0; background:#eae6dd; opacity:.85}
 .thumbs button.on{border-color:var(--brand); opacity:1}
-.thumbs svg{width:100%;height:100%}
+.thumbs svg,.thumbs img{width:100%;height:100%;object-fit:cover}
 .pd-card{background:#fff; border:1px solid var(--line); border-radius:var(--r-lg); padding:22px; box-shadow:var(--sh-1)}
 .pd-top{display:flex; align-items:flex-start; gap:14px; justify-content:space-between; flex-wrap:wrap}
 .pd h1{font-size:24px; margin-bottom:6px}
@@ -182,7 +185,8 @@ html[dir=rtl] select.ctrl{background-position:left 12px center; padding-inline-e
 /* ---------- login ---------- */
 .auth{min-height:calc(100vh - 68px); display:grid; grid-template-columns:1.05fr .95fr; background:#fff}
 .auth-art{position:relative; overflow:hidden; background:linear-gradient(155deg,#0c4b40,#0e6b5c 55%,#12796a); color:#fff; padding:44px; display:flex; flex-direction:column; justify-content:space-between}
-.auth-art .scene{position:absolute; inset:0; opacity:.9}
+.auth-art .scene{position:absolute; inset:0; opacity:1}
+.auth-art .scene img{width:100%;height:100%;object-fit:cover}
 .auth-art .veil{position:absolute; inset:0; background:linear-gradient(180deg,rgba(6,40,35,.15),rgba(6,40,35,.72))}
 .auth-art .art-txt{position:relative; z-index:2}
 .auth-art h2{font-size:26px; max-width:340px; line-height:1.45}
@@ -226,7 +230,7 @@ table.tbl td{padding:10px 14px; border-bottom:1px solid var(--line2); vertical-a
 table.tbl tr:last-child td{border-bottom:0}
 table.tbl tr:hover td{background:#fcfbf8}
 .thumb{width:62px; height:44px; border-radius:8px; overflow:hidden; background:#eae6dd; flex:none}
-.thumb svg{width:100%;height:100%}
+.thumb svg,.thumb img{width:100%;height:100%;object-fit:cover}
 .t-unit{display:flex; align-items:center; gap:11px; min-width:210px}
 .t-unit b{font-size:13.5px; font-weight:700; display:block}
 .t-unit span{font-size:11.5px; color:var(--muted); font-weight:600}
@@ -661,6 +665,9 @@ const SEED_UNITS = [
     amenities:['sea','pool','ac','security','furnished','parking']
   }
 ];
+// each unit has five photographs of the same kind of home
+SEED_UNITS.forEach(u => { u.photos = [1,2,3,4,5].map(i => `img/${u.id}-${i}.jpg`); });
+
 </script>
 <script>
 /* ============================================================
@@ -1041,13 +1048,31 @@ function filtered(){
   return out;
 }
 
+/* ---------- imagery ---------- */
+const TYPE_PHOTOS = {
+  apartment:['u2-1','u2-2','u2-3','u2-4','u2-5'],
+  studio:['u5-1','u5-2','u5-3','u5-4','u5-5'],
+  duplex:['u3-1','u3-2','u3-3','u3-4','u3-5'],
+  villa:['u7-1','u7-2','u7-3','u7-4','u7-5'],
+  chalet:['u12-1','u12-2','u12-3','u12-4','u12-5'],
+  penthouse:['u6-1','u6-2','u6-3','u6-4','u6-5']
+};
+function photoSrc(u, i){
+  if (u.photos && u.photos[i]) return u.photos[i];
+  const pack = TYPE_PHOTOS[u.type] || TYPE_PHOTOS.apartment;
+  return 'img/' + pack[i % pack.length] + '.jpg';
+}
+function photoTag(u, i, eager){
+  return `<img src="${photoSrc(u, i)}" alt="${esc(L(u.title))} — ${i + 1}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+}
+
 /* ---------- card ---------- */
 function card(u){
   return `<a class="card" href="#/property/${u.id}" aria-label="${esc(L(u.title))}">
     <div class="card-media">
       <span class="tag ${u.deal}">${dealLabel(u.deal)}</span>
       ${u.isNew ? `<span class="tag new">${state.lang === 'ar' ? 'جديد' : 'New'}</span>` : ''}
-      ${scene(u, 0)}
+      ${photoTag(u, 0)}
     </div>
     <div class="card-body">
       <div class="price">${priceLabel(u)}${u.deal === 'rent' ? `<small>${t('per_month')}</small>` : ''}</div>
@@ -1100,7 +1125,6 @@ function renderListings(){
   const app = document.getElementById('app');
   app.innerHTML = `
   <section class="hero">
-    <div class="hero-art">${heroArt()}</div>
     <div class="hero-in">
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <span class="hero-kicker">${ic('i-shield','ic-sm')}${t('hero_kicker')}</span>
@@ -1236,14 +1260,14 @@ function renderProperty(id){
         <div class="gal">
           <div class="gal-main">
             <span class="tag ${u.deal}">${dealLabel(u.deal)}</span>
-            <div id="galMain">${scene(u, g)}</div>
+            <div id="galMain">${photoTag(u, g, true)}</div>
             <div class="gal-nav">
               <button type="button" data-gal="-1" aria-label="prev">${ic('i-back','ic-sm')}</button>
               <button type="button" data-gal="1" aria-label="next">${ic('i-arrow','ic-sm')}</button>
             </div>
           </div>
           <div class="thumbs">
-            ${[0,1,2,3,4].map(i => `<button type="button" class="${i === g ? 'on' : ''}" data-thumb="${i}" aria-label="photo ${i+1}">${scene(u, i)}</button>`).join('')}
+            ${[0,1,2,3,4].map(i => `<button type="button" class="${i === g ? 'on' : ''}" data-thumb="${i}" aria-label="photo ${i+1}">${photoTag(u, i, true)}</button>`).join('')}
           </div>
         </div>
         <div class="pd-card" style="margin-top:16px">
@@ -1344,7 +1368,7 @@ function openContact(u){
 /* ---------- login ---------- */
 function renderLogin(){
   const app = document.getElementById('app');
-  const art = scene({seed:17, type:'villa', area:'newcairo', ref:'art'}, 1);
+  const art = `<img src="img/u7-1.jpg" alt="" loading="lazy">`;
   app.innerHTML = `
   <div class="auth">
     <div class="auth-form">
@@ -1439,7 +1463,7 @@ function renderAdmin(q){
     const rows = units.filter(u => !f || [u.ref, L(u.title), areaName(u.area)].join(' ').toLowerCase().includes(f));
     body.innerHTML = rows.map(u => `
       <tr>
-        <td><div class="t-unit"><div class="thumb">${scene(u,0)}</div><div><b>${esc(L(u.title))}</b><span>${esc(u.ref)} · ${esc(areaName(u.area))}</span></div></div></td>
+        <td><div class="t-unit"><div class="thumb">${photoTag(u,0,true)}</div><div><b>${esc(L(u.title))}</b><span>${esc(u.ref)} · ${esc(areaName(u.area))}</span></div></div></td>
         <td><span class="pill ${u.deal}">${dealLabel(u.deal)}</span></td>
         <td class="c-price">${priceLabel(u)}${u.deal === 'rent' ? `<span style="font-size:10.5px;color:var(--muted)"> ${t('per_month')}</span>` : ''}</td>
         <td>${u.size} ${t('sqm')}</td>
