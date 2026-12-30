@@ -73,7 +73,7 @@ p{margin:0}
 .link-btn{font-size:13px; font-weight:700; color:var(--brand); display:inline-flex; align-items:center; gap:5px}
 
 /* ---------- hero ---------- */
-.hero{position:relative; overflow:hidden; background:#f4efe4 url(img/u1-5.jpg) center/cover no-repeat; border-bottom:1px solid var(--line2)}
+.hero{position:relative; overflow:hidden; background:#f4efe4 url(u1-5.jpg) center/cover no-repeat; border-bottom:1px solid var(--line2)}
 .hero:before{content:''; position:absolute; inset:0; background:linear-gradient(100deg,rgba(248,245,236,.97) 34%,rgba(246,242,232,.86) 62%,rgba(243,238,227,.72))}
 .hero-art{position:absolute; inset-block:0; inset-inline-end:0; width:62%; opacity:.75; pointer-events:none}
 .hero-in{position:relative; max-width:var(--max); margin:0 auto; padding:34px 22px 52px}
@@ -666,7 +666,7 @@ const SEED_UNITS = [
   }
 ];
 // each unit has five photographs of the same kind of home
-SEED_UNITS.forEach(u => { u.photos = [1,2,3,4,5].map(i => `img/${u.id}-${i}.jpg`); });
+SEED_UNITS.forEach(u => { u.photos = [1,2,3,4,5].map(i => `${u.id}-${i}.jpg`); });
 
 </script>
 <script>
@@ -1060,7 +1060,7 @@ const TYPE_PHOTOS = {
 function photoSrc(u, i){
   if (u.photos && u.photos[i]) return u.photos[i];
   const pack = TYPE_PHOTOS[u.type] || TYPE_PHOTOS.apartment;
-  return 'img/' + pack[i % pack.length] + '.jpg';
+  return pack[i % pack.length] + '.jpg';
 }
 function photoTag(u, i, eager){
   return `<img src="${photoSrc(u, i)}" alt="${esc(L(u.title))} — ${i + 1}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
@@ -1368,7 +1368,7 @@ function openContact(u){
 /* ---------- login ---------- */
 function renderLogin(){
   const app = document.getElementById('app');
-  const art = `<img src="img/u7-1.jpg" alt="" loading="lazy">`;
+  const art = `<img src="u7-1.jpg" alt="" loading="lazy">`;
   app.innerHTML = `
   <div class="auth">
     <div class="auth-form">
